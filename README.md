@@ -35,7 +35,7 @@ Score equals stock out risk times its weight, plus expiry waste risk times its w
 
 Default weights: stock out 0.35, expiry 0.30, patient pressure 0.20, cold chain 0.15. The sliders on the page change the weights live, and the ranking updates at once. Nothing is a black box. Each facility card shows its four inputs and its score breakdown.
 
-Bands: 70 and above is Critical, 50 to 69 is High, 30 to 49 is Watch, below 30 is Stable.
+Bands: 70 and above is CRITICAL, 50 to 69 is LOW / EXPIRING, surplus holders at 30 to 49 are SURPLUS / COLD, others are OPTIMAL.
 
 ## Redistribution planner
 

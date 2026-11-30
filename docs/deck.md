@@ -7,8 +7,8 @@ Problem first, then how it works. Same problem sentence in the README, the demo,
 3. Who feels it. A clinic manager, a nurse, and a patient turned away for a stock out that was avoidable.
 4. The case link. SDG 12, Responsible Consumption and Production. Health ask: more capacity and availability, less waste, less unnecessary procurement, less environmental impact.
 5. The idea. Rank where to act first, with clear rules. Fix First, not first come first served.
-6. How it works. Four visible inputs, weighted score, bands Critical, High, Watch, Stable. No black box.
-7. Demo, ranking. Kibera and Kisumu tied at the top at 67, High, Mombasa third at 60, High, why, and the next action.
+6. How it works. Four visible inputs, weighted score, bands CRITICAL, LOW / EXPIRING, SURPLUS / COLD, OPTIMAL. No black box.
+7. Demo, ranking. Kibera and Kisumu tied at the top at 67, LOW / EXPIRING, Mombasa third at 60, LOW / EXPIRING, why, and the next action.
 8. Demo, redistribution. 3 transfers, 5,400 units, about 9 stock out days avoided, about 243 kg CO2e avoided, estimate.
 9. Data. Illustrative demo dataset, clearly labelled, plus field log for real observations credited by name. Sources in data README.
 10. Impact. 30 day view from docs/impact-assessment.md, plus cost to run it and what we did not measure.

@@ -4,7 +4,7 @@ Record on your phone, in one take if you can, screen only, no face needed. Keep 
 
 0 to 10 seconds. Open the app. Say: Clinics run short of essential supplies while usable stock expires unused, so patient capacity is lost to waste.
 
-10 to 30 seconds. Show the Fix First ranking. Say: Triage Compass ranks 8 facilities by urgency, with a clear score. Kibera and Kisumu lead, tied at 67, High, with Mombasa third at 60, High.
+10 to 30 seconds. Show the Fix First ranking. Say: Triage Compass ranks 8 facilities by urgency, with a clear score. Kibera and Kisumu lead, tied at 67, LOW / EXPIRING, with Mombasa third at 60, LOW / EXPIRING.
 
 30 to 55 seconds. Open Kibera, show the score breakdown. Move one weight slider and show the ranking update. Say: The score is transparent. Stock out, expiry, patient pressure, and cold chain. Change a weight and it updates at once.
 
