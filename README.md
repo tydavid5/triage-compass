@@ -1,5 +1,7 @@
 # Triage Compass
 
+![Triage Compass logo](logo.webp)
+
 Clinics run short of essential supplies while usable stock expires unused, so patient capacity is lost to waste.
 
 Triage Compass is the Team 286 entry for the 10Alytics Global Hackathon 2026. It helps a clinic manager see, in one place, where to act first to keep care going while cutting waste.
@@ -25,7 +27,7 @@ Open `index.html` in a browser, no build step, no server, no key.
 5. It estimates impact in plain numbers: units saved from waste, stock out days avoided, procurement avoided, and CO2e avoided.
 6. It includes a field log. Any teammate can log a supply observation by name, and download it as the data appendix.
 
-Live demo: see the 10Alytics submission form for the current link. The prototype in this repo is the same app as `index.html`.
+Live demo: https://triage-compass.vercel.app. The prototype in this repo is the same app as `index.html`.
 
 ## The scoring rule
 
