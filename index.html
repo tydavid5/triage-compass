@@ -104,51 +104,36 @@ td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border-defau
 
 <div class="card">
 <h2>The compass</h2>
-<p class="small">Each facility plotted by shortage, stock out risk left to right, against waste, expiry risk bottom to top. Top right means short and expiring at once, act first. Top left means surplus expiring unused, move it out. Numbers match the legend below, so no labels overlap.</p>
-<svg viewBox="0 0 400 400" width="100%" style="max-width:440px;display:block;margin:0 auto;" role="img" aria-label="Compass plot of 8 facilities by stock out risk and expiry risk">
-<rect x="0" y="0" width="400" height="400" fill="#FFFFFF" stroke="#CBD5E1"/>
-<line x1="200" y1="0" x2="200" y2="400" stroke="#CBD5E1"/>
-<line x1="0" y1="200" x2="400" y2="200" stroke="#CBD5E1"/>
-<text x="10" y="390" font-size="12" fill="#475569">Shortage, stock out risk, left to right</text>
-<text x="10" y="20" font-size="12" fill="#475569">Waste, expiry risk, bottom to top</text>
-<g font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700">
-<circle cx="88" cy="48" r="11" fill="#D97706"/><text x="88" y="52">1</text>
-<circle cx="296" cy="156" r="11" fill="#D97706"/><text x="296" y="160">2</text>
-<circle cx="272" cy="112" r="11" fill="#D97706"/><text x="272" y="116">3</text>
-<circle cx="208" cy="224" r="11" fill="#15803D"/><text x="208" y="228">4</text>
-<circle cx="72" cy="76" r="11" fill="#0E7490"/><text x="72" y="80">5</text>
-<circle cx="60" cy="32" r="11" fill="#0E7490"/><text x="60" y="36">6</text>
-<circle cx="80" cy="96" r="11" fill="#0E7490"/><text x="80" y="100">7</text>
-<circle cx="124" cy="284" r="11" fill="#15803D"/><text x="124" y="288">8</text>
-</g>
+<p class="small">Each facility plotted by shortage, stock out risk up, against waste, expiry risk right. Top right means short and expiring at once, act first. Bottom left is steady. Each band has its own shape, so the plot reads without relying on colour alone. Markers re-plot live when the board weights above change.</p>
+<svg viewBox="0 0 560 400" width="100%" style="max-width:560px;display:block;margin:0 auto;" role="img" aria-label="Compass plot of 8 facilities by stock out risk and expiry risk">
+<rect x="0" y="0" width="560" height="400" fill="#FFFFFF"/>
+<circle cx="170" cy="200" r="58" fill="none" stroke="#E2E8F0"/>
+<circle cx="170" cy="200" r="114" fill="none" stroke="#E2E8F0"/>
+<circle cx="170" cy="200" r="170" fill="none" stroke="#CBD5E1"/>
+<line x1="170" y1="20" x2="170" y2="380" stroke="#CBD5E1"/>
+<line x1="10" y1="200" x2="460" y2="200" stroke="#CBD5E1"/>
+<text x="170" y="14" font-size="12" fill="#475569" text-anchor="middle" letter-spacing="2">STOCK-OUT RISK &#8593;</text>
+<text x="162" y="34" font-size="11" fill="#475569" text-anchor="end">100</text>
+<text x="162" y="90" font-size="11" fill="#475569" text-anchor="end">67</text>
+<text x="162" y="146" font-size="11" fill="#475569" text-anchor="end">34</text>
+<text x="228" y="216" font-size="11" fill="#475569" text-anchor="middle">34</text>
+<text x="284" y="216" font-size="11" fill="#475569" text-anchor="middle">67</text>
+<text x="340" y="216" font-size="11" fill="#475569" text-anchor="middle">100</text>
+<text x="255" y="262" font-size="12" fill="#475569" letter-spacing="2" text-anchor="middle">EXPIRY WASTE &#8594;</text>
+<text x="400" y="40" font-size="12" fill="#475569" letter-spacing="2">FIX FIRST</text>
+<text x="30" y="380" font-size="12" fill="#475569" letter-spacing="2">STEADY</text>
+<g id="compassMarkers"></g>
 </svg>
-<div class="grid" style="margin-top:12px;">
-<div class="stat"><b>1</b><span>Mombasa Clinic, 60, LOW / EXPIRING</span></div>
-<div class="stat"><b>2</b><span>Kibera Health Centre, 67, LOW / EXPIRING</span></div>
-<div class="stat"><b>3</b><span>Kisumu Clinic, 67, LOW / EXPIRING</span></div>
-<div class="stat"><b>4</b><span>Nakuru Health Centre, 49, OPTIMAL</span></div>
-<div class="stat"><b>5</b><span>Thika Clinic, 44, SURPLUS / COLD</span></div>
-<div class="stat"><b>6</b><span>Eldoret Clinic, 45, SURPLUS / COLD</span></div>
-<div class="stat"><b>7</b><span>Kakamega Centre, 44, SURPLUS / COLD</span></div>
-<div class="stat"><b>8</b><span>Nyeri Clinic, 30, OPTIMAL</span></div>
-</div>
-<p class="small">Amber, LOW / EXPIRING. Blue, SURPLUS / COLD. Green, OPTIMAL. Scores at default weights, stock out 35, expiry 30, patient pressure 20, cold chain 15.</p>
+<p class="small"><span style="color:#DC2626;">&#9650;</span> CRITICAL &nbsp; <span style="color:#D97706;">&#9670;</span> LOW / EXPIRING &nbsp; <span style="color:#0E7490;">&#9632;</span> SURPLUS / COLD &nbsp; <span style="color:#15803D;">&#9679;</span> OPTIMAL</p>
+<p class="small">Scores at default weights, stock out 35, expiry 30, patient pressure 20, cold chain 15. No facility is CRITICAL at default weights, so no triangle shows until the weights change.</p>
 </div>
 
 <div class="card">
-<h2>Waste vs shortage, per facility</h2>
-<p class="small">Shortage is stock out risk, waste is expiry risk, both 0 to 100. A facility high on both is the priority. A facility high on waste and low on shortage holds stock to move out.</p>
-<table>
-<tr><th>Facility</th><th>Shortage</th><th>Waste</th></tr>
-<tr><td>Mombasa Clinic</td><td><div style="background:#FECACA;height:10px;width:22%"></div>22</td><td><div style="background:#FDE68A;height:10px;width:88%"></div>88</td></tr>
-<tr><td>Kibera Health Centre</td><td><div style="background:#FECACA;height:10px;width:74%"></div>74</td><td><div style="background:#FDE68A;height:10px;width:61%"></div>61</td></tr>
-<tr><td>Kisumu Clinic</td><td><div style="background:#FECACA;height:10px;width:68%"></div>68</td><td><div style="background:#FDE68A;height:10px;width:72%"></div>72</td></tr>
-<tr><td>Nakuru Health Centre</td><td><div style="background:#FECACA;height:10px;width:52%"></div>52</td><td><div style="background:#FDE68A;height:10px;width:44%"></div>44</td></tr>
-<tr><td>Thika Clinic</td><td><div style="background:#FECACA;height:10px;width:18%"></div>18</td><td><div style="background:#FDE68A;height:10px;width:81%"></div>81</td></tr>
-<tr><td>Eldoret Clinic</td><td><div style="background:#FECACA;height:10px;width:15%"></div>15</td><td><div style="background:#FDE68A;height:10px;width:92%"></div>92</td></tr>
-<tr><td>Kakamega Centre</td><td><div style="background:#FECACA;height:10px;width:20%"></div>20</td><td><div style="background:#FDE68A;height:10px;width:76%"></div>76</td></tr>
-<tr><td>Nyeri Clinic</td><td><div style="background:#FECACA;height:10px;width:31%"></div>31</td><td><div style="background:#FDE68A;height:10px;width:29%"></div>29</td></tr>
-</table>
+<h2>Waste vs. shortage, per facility</h2>
+<p class="small">Expiry risk against stock out risk, both 0 to 100, from the demo dataset. Red is waste, teal is shortage. A facility long on both is the priority. A facility long on red and short on teal holds stock to move out.</p>
+<p class="small"><span style="display:inline-block;width:12px;height:12px;background:#DC2626;border-radius:3px;"></span> Expiry risk &nbsp; <span style="display:inline-block;width:12px;height:12px;background:#0E7490;border-radius:3px;"></span> Stock out risk</p>
+<div id="wasteBars"></div>
+<p class="small">Risk scores 0 to 100. The preview in the space showed expiry waste percent and stock out days, which are not in the dataset, so this chart uses the risk scores the data actually holds.</p>
 </div>
 
 <div class="card">
@@ -240,6 +225,41 @@ if (filter !== "all" && filter !== st.key) { return; }
 html += '<div class="fac"><b>' + (i + 1) + '. ' + r.f.name + '</b> <span class="pill ' + st.cls + '">' + st.shape + ' ' + st.label + ' ' + r.score + '</span><p class="small">Days of stock left: <span class="num">' + r.f.daysLeft + '</span>. Stock out risk <span class="num">' + r.f.stock + '</span>, expiry risk <span class="num">' + r.f.expiry + '</span>, patient pressure <span class="num">' + r.f.patient + '</span>, cold chain <span class="num">' + r.f.cold + '</span>.</p><div class="bar"><div class="fill ' + st.fill + '" style="width:' + r.score + '%"></div></div><p><b>Next action:</b> ' + r.f.action + '</p></div>';
 });
 document.getElementById("list").innerHTML = html;
+var labelOff = {
+"Kibera Health Centre": ["Kibera", 12, 4, "start"],
+"Kisumu Clinic": ["Kisumu", 0, 24, "middle"],
+"Nakuru Health Centre": ["Nakuru", -12, 4, "end"],
+"Nyeri Clinic": ["Nyeri", -12, 4, "end"]
+};
+var clusterRows = {"Mombasa Clinic": 110, "Kakamega Centre": 150, "Thika Clinic": 190, "Eldoret Clinic": 230};
+var shapeColor = {critical: "#DC2626", warning: "#D97706", info: "#0E7490", healthy: "#15803D"};
+var markers = "";
+rows.forEach(function(r) {
+var st = statusFor(r.score, r.f);
+var x = Math.round(170 + r.f.expiry * 1.7);
+var y = Math.round(200 - r.f.stock * 1.7);
+var col = shapeColor[st.key];
+if (st.key === "critical") { markers += '<polygon points="' + x + ',' + (y - 9) + ' ' + (x - 8) + ',' + (y + 7) + ' ' + (x + 8) + ',' + (y + 7) + '" fill="' + col + '"/>'; }
+else if (st.key === "warning") { markers += '<polygon points="' + x + ',' + (y - 9) + ' ' + (x + 9) + ',' + y + ' ' + x + ',' + (y + 9) + ' ' + (x - 9) + ',' + y + '" fill="' + col + '"/>'; }
+else if (st.key === "info") { markers += '<rect x="' + (x - 8) + '" y="' + (y - 8) + '" width="16" height="16" fill="' + col + '"/>'; }
+else { markers += '<circle cx="' + x + '" cy="' + y + '" r="8" fill="' + col + '"/>'; }
+if (clusterRows[r.f.name]) {
+var rowY = clusterRows[r.f.name];
+markers += '<line x1="' + (x + 9) + '" y1="' + y + '" x2="350" y2="' + rowY + '" stroke="#94A3B8" stroke-width="1"/>';
+markers += '<text x="356" y="' + (rowY + 4) + '" font-size="12" fill="#0F172A">' + r.f.name + ' &middot; ' + r.score + '</text>';
+} else {
+var off = labelOff[r.f.name];
+markers += '<text x="' + (x + off[1]) + '" y="' + (y + off[2]) + '" font-size="12" fill="#0F172A" text-anchor="' + off[3] + '">' + off[0] + ' &middot; ' + r.score + '</text>';
+}
+});
+document.getElementById("compassMarkers").innerHTML = markers;
+var bars = "";
+rows.forEach(function(r) {
+bars += '<div style="margin:12px 0;"><div style="font-weight:600;">' + r.f.name + '</div>' +
+'<div style="display:flex;align-items:center;gap:8px;margin:4px 0;"><div style="background:#DC2626;height:12px;width:' + r.f.expiry + '%;border-radius:3px;min-width:4px;"></div><span class="num">' + r.f.expiry + '</span></div>' +
+'<div style="display:flex;align-items:center;gap:8px;"><div style="background:#0E7490;height:12px;width:' + r.f.stock + '%;border-radius:3px;min-width:4px;"></div><span class="num">' + r.f.stock + '</span></div></div>';
+});
+document.getElementById("wasteBars").innerHTML = bars;
 }
 ["wStock", "wExpiry", "wPatient", "wCold", "sort"].forEach(function(id) { document.getElementById(id).addEventListener("input", render); document.getElementById(id).addEventListener("change", render); });
 document.querySelectorAll(".chip").forEach(function(chip) { chip.addEventListener("click", function() {
