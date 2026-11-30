@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Triage Compass, Team 286, SDG 12 Health</title>
+<title>Triage Compass, SDG 12 Health</title>
 <style>
 :root {
   --bg-canvas: #F8FAFC;
@@ -44,6 +44,8 @@ h2 { margin: 4px 0 10px 0; color: var(--text-primary); }
 label { display: block; margin: 10px 0 4px 0; font-weight: 600; color: var(--text-primary); }
 input, select, textarea { width: 100%; padding: 9px; border: 1px solid var(--border-strong); border-radius: 8px; box-sizing: border-box; background: var(--bg-surface); color: var(--text-primary); font-variant-numeric: tabular-nums; }
 button { background: var(--brand-primary); color: #FFFFFF; border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; margin: 6px 6px 0 0; }
+.chip { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: 20px; padding: 7px 14px; font-size: 14px; font-weight: 600; margin: 4px 6px 0 0; }
+.chip.active { background: var(--brand-primary); color: #FFFFFF; border-color: var(--brand-primary); }
 button:hover { background: var(--brand-hover); }
 button.light { background: var(--bg-surface); color: var(--brand-primary); border: 1px solid var(--brand-primary); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -72,9 +74,7 @@ td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border-defau
 <h1 style="margin:0;">Triage Compass</h1>
 </div>
 <p>A lot of clinics run short of essential supplies while usable stock expires unused, so patient capacity is lost to waste.</p>
-<p>Team 286, 10Alytics Global Hackathon 2026. SDG 12, Responsible Consumption and Production. Health track: increase patient capacity and availability of essential medical supplies while reducing waste, unnecessary procurement and environmental impact.</p>
-<p id="countdown">Submission deadline: 30 November 2026, 23:59 WAT.</p>
-<p>Team: Steven Nyaga, lead and submitter. Taiwo John, builder. Team Member 3, validation, name to be confirmed by Steven. This is a team entry.</p>
+<p>10Alytics Global Hackathon 2026. SDG 12, Responsible Consumption and Production. Health track: increase patient capacity and availability of essential medical supplies while reducing waste, unnecessary procurement and environmental impact.</p>
 </header>
 <main>
 <div class="card">
@@ -87,8 +87,12 @@ td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border-defau
 <div><label for="wCold">Cold chain weight: <span id="wColdVal" class="num">15</span></label><input type="range" id="wCold" min="0" max="60" value="15"></div>
 </div>
 <p>
-<label for="filter">Filter by priority</label>
-<select id="filter"><option value="all">All facilities</option><option value="critical">CRITICAL only</option><option value="warning">LOW / EXPIRING only</option><option value="info">SURPLUS / COLD only</option><option value="healthy">OPTIMAL only</option></select>
+<span style="font-weight:600;">Filter by priority</span><br>
+<button type="button" class="chip active" data-filter="all">All facilities</button>
+<button type="button" class="chip" data-filter="critical">CRITICAL only</button>
+<button type="button" class="chip" data-filter="warning">LOW / EXPIRING only</button>
+<button type="button" class="chip" data-filter="info">SURPLUS / COLD only</button>
+<button type="button" class="chip" data-filter="healthy">OPTIMAL only</button>
 </p>
 <p>
 <label for="sort">Sort by</label>
@@ -100,23 +104,34 @@ td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border-defau
 
 <div class="card">
 <h2>The compass</h2>
-<p class="small">Each facility plotted by shortage, stock out risk left to right, against waste, expiry risk bottom to top. Top right means short and expiring at once, act first. Top left means surplus expiring unused, move it out.</p>
-<svg viewBox="0 0 320 320" width="100%" style="max-width:420px;display:block;margin:0 auto;" role="img" aria-label="Compass plot of 8 facilities by stock out risk and expiry risk">
-<rect x="0" y="0" width="320" height="320" fill="#FFFFFF" stroke="#CBD5E1"/>
-<line x1="160" y1="0" x2="160" y2="320" stroke="#CBD5E1"/>
-<line x1="0" y1="160" x2="320" y2="160" stroke="#CBD5E1"/>
-<text x="8" y="308" font-size="11" fill="#475569">Low shortage, low waste</text>
-<text x="168" y="308" font-size="11" fill="#475569">High shortage</text>
-<text x="8" y="16" font-size="11" fill="#475569">High waste</text>
-<circle cx="70" cy="38" r="7" fill="#D97706"/><text x="80" y="42" font-size="11" fill="#0F172A">Mombasa 60</text>
-<circle cx="237" cy="125" r="7" fill="#D97706"/><text x="200" y="145" font-size="11" fill="#0F172A">Kibera 67</text>
-<circle cx="218" cy="90" r="7" fill="#D97706"/><text x="200" y="80" font-size="11" fill="#0F172A">Kisumu 67</text>
-<circle cx="166" cy="179" r="7" fill="#15803D"/><text x="176" y="183" font-size="11" fill="#0F172A">Nakuru 49</text>
-<circle cx="58" cy="61" r="7" fill="#0E7490"/><text x="68" y="65" font-size="11" fill="#0F172A">Thika 44</text>
-<circle cx="48" cy="26" r="7" fill="#0E7490"/><text x="58" y="30" font-size="11" fill="#0F172A">Eldoret 45</text>
-<circle cx="64" cy="77" r="7" fill="#0E7490"/><text x="74" y="81" font-size="11" fill="#0F172A">Kakamega 44</text>
-<circle cx="99" cy="227" r="7" fill="#15803D"/><text x="109" y="231" font-size="11" fill="#0F172A">Nyeri 30</text>
+<p class="small">Each facility plotted by shortage, stock out risk left to right, against waste, expiry risk bottom to top. Top right means short and expiring at once, act first. Top left means surplus expiring unused, move it out. Numbers match the legend below, so no labels overlap.</p>
+<svg viewBox="0 0 400 400" width="100%" style="max-width:440px;display:block;margin:0 auto;" role="img" aria-label="Compass plot of 8 facilities by stock out risk and expiry risk">
+<rect x="0" y="0" width="400" height="400" fill="#FFFFFF" stroke="#CBD5E1"/>
+<line x1="200" y1="0" x2="200" y2="400" stroke="#CBD5E1"/>
+<line x1="0" y1="200" x2="400" y2="200" stroke="#CBD5E1"/>
+<text x="10" y="390" font-size="12" fill="#475569">Shortage, stock out risk, left to right</text>
+<text x="10" y="20" font-size="12" fill="#475569">Waste, expiry risk, bottom to top</text>
+<g font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700">
+<circle cx="88" cy="48" r="11" fill="#D97706"/><text x="88" y="52">1</text>
+<circle cx="296" cy="156" r="11" fill="#D97706"/><text x="296" y="160">2</text>
+<circle cx="272" cy="112" r="11" fill="#D97706"/><text x="272" y="116">3</text>
+<circle cx="208" cy="224" r="11" fill="#15803D"/><text x="208" y="228">4</text>
+<circle cx="72" cy="76" r="11" fill="#0E7490"/><text x="72" y="80">5</text>
+<circle cx="60" cy="32" r="11" fill="#0E7490"/><text x="60" y="36">6</text>
+<circle cx="80" cy="96" r="11" fill="#0E7490"/><text x="80" y="100">7</text>
+<circle cx="124" cy="284" r="11" fill="#15803D"/><text x="124" y="288">8</text>
+</g>
 </svg>
+<div class="grid" style="margin-top:12px;">
+<div class="stat"><b>1</b><span>Mombasa Clinic, 60, LOW / EXPIRING</span></div>
+<div class="stat"><b>2</b><span>Kibera Health Centre, 67, LOW / EXPIRING</span></div>
+<div class="stat"><b>3</b><span>Kisumu Clinic, 67, LOW / EXPIRING</span></div>
+<div class="stat"><b>4</b><span>Nakuru Health Centre, 49, OPTIMAL</span></div>
+<div class="stat"><b>5</b><span>Thika Clinic, 44, SURPLUS / COLD</span></div>
+<div class="stat"><b>6</b><span>Eldoret Clinic, 45, SURPLUS / COLD</span></div>
+<div class="stat"><b>7</b><span>Kakamega Centre, 44, SURPLUS / COLD</span></div>
+<div class="stat"><b>8</b><span>Nyeri Clinic, 30, OPTIMAL</span></div>
+</div>
 <p class="small">Amber, LOW / EXPIRING. Blue, SURPLUS / COLD. Green, OPTIMAL. Scores at default weights, stock out 35, expiry 30, patient pressure 20, cold chain 15.</p>
 </div>
 
@@ -172,31 +187,6 @@ td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border-defau
 <p class="small">Expanding production, in health, means expanding care capacity without expanding waste. That is the link to the theme, Expanding Production in the Face of Environmental Responsibility.</p>
 </div>
 
-<div class="card">
-<h2>Field log, for teammates</h2>
-<p class="small">Any teammate can log a supply observation by name in 2 minutes. It is credited by name and downloads as the data appendix. This is one of the co contributor routes for Steven and Team Member 3.</p>
-<label for="logName">Your name</label>
-<input id="logName" placeholder="e.g. Steven Nyaga">
-<label for="logFacility">Facility</label>
-<input id="logFacility" placeholder="e.g. Mombasa Clinic">
-<label for="logNote">Observation</label>
-<textarea id="logNote" rows="3" placeholder="e.g. Gloves short, 3 days left, 400 boxes expiring at Eldoret"></textarea>
-<button id="addLog">Add to log</button>
-<button id="downloadLog" class="light">Download log as CSV</button>
-<div id="logList"></div>
-</div>
-
-<div class="card">
-<h2>How teammates sign in as co contributors</h2>
-<ol>
-<li>Steven adds all three names on the 10Alytics submission form, as Team 286.</li>
-<li>Steven and Team Member 3 accept the GitHub collaborator invite, so commits count under their own names.</li>
-<li>Any teammate adds a field log entry, reviews the README, or checks one facility row. Each counts and is credited by name.</li>
-</ol>
-<p class="small">Need GitHub usernames to send the invites. Steven, please confirm your username and the third teammate name and username.</p>
-<button id="copyInvite">Copy team message</button>
-<p id="copyMsg" class="small"></p>
-</div>
 </main>
 <script>
 var facilities = [
@@ -209,8 +199,8 @@ var facilities = [
 {name: "Kakamega Centre", stock: 20, expiry: 76, patient: 45, cold: 34, daysLeft: 19, action: "Move surplus syringes out. 1,800 units to Kibera. Pause syringe orders."},
 {name: "Nyeri Clinic", stock: 31, expiry: 29, patient: 35, cold: 22, daysLeft: 14, action: "OPTIMAL. Keep routine ordering. Recheck in 7 days."}
 ];
+var filter = "all";
 var surplusNames = ["Thika Clinic", "Eldoret Clinic", "Kakamega Centre"];
-var logs = [];
 function statusFor(score, f) {
 if (score >= 70) return {key: "critical", label: "CRITICAL", shape: "▲", cls: "pill-critical"};
 if (score >= 50) return {key: "warning", label: "LOW / EXPIRING", shape: "◆", cls: "pill-warning"};
@@ -232,7 +222,6 @@ var rows = facilities.map(function(f) {
 var score = Math.round((f.stock * ws + f.expiry * we + f.patient * wp + f.cold * wc) / total);
 return { f: f, score: score };
 });
-var filter = document.getElementById("filter").value;
 var sort = document.getElementById("sort").value;
 if (sort === "expiry") { rows.sort(function(a, b) { return b.f.expiry - a.f.expiry; }); }
 else if (sort === "stock") { rows.sort(function(a, b) { return b.f.stock - a.f.stock; }); }
@@ -252,45 +241,14 @@ html += '<div class="fac"><b>' + (i + 1) + '. ' + r.f.name + '</b> <span class="
 });
 document.getElementById("list").innerHTML = html;
 }
-["wStock", "wExpiry", "wPatient", "wCold", "filter", "sort"].forEach(function(id) { document.getElementById(id).addEventListener("input", render); document.getElementById(id).addEventListener("change", render); });
-document.getElementById("addLog").addEventListener("click", function() {
-var n = document.getElementById("logName").value.trim();
-var fa = document.getElementById("logFacility").value.trim();
-var no = document.getElementById("logNote").value.trim();
-if (!n || !fa || !no) { alert("Please add your name, a facility, and an observation."); return; }
-logs.push({ name: n, facility: fa, note: no });
-var out = "<h3>Logged observations</h3>";
-logs.forEach(function(l) { out += "<p><b>" + l.name + "</b>, " + l.facility + ": " + l.note + "</p>"; });
-document.getElementById("logList").innerHTML = out;
-document.getElementById("logNote").value = "";
-});
-document.getElementById("downloadLog").addEventListener("click", function() {
-var csv = "name,facility,observation\n";
-logs.forEach(function(l) { csv += '"' + l.name.replace(/"/g, "") + '","' + l.facility.replace(/"/g, "") + '","' + l.note.replace(/"/g, "") + '"\n'; });
-if (logs.length === 0) { csv += '"No entries yet","", ""\n'; }
-var blob = new Blob([csv], { type: "text/csv" });
-var a = document.createElement("a");
-a.href = URL.createObjectURL(blob);
-a.download = "triage-compass-field-log.csv";
-a.click();
-});
-document.getElementById("copyInvite").addEventListener("click", function() {
-var msg = "Team 286, Triage Compass is live for review. Steven is lead and submitter. Taiwo built the prototype and repo. Please accept the GitHub collaborator invite so your work counts under your name, and add one field log entry or check one facility row. Deadline is tonight, 30 November, 23:59 WAT.";
-if (navigator.clipboard) { navigator.clipboard.writeText(msg); }
-document.getElementById("copyMsg").textContent = "Message ready to paste: " + msg;
-});
-function tick() {
-var end = new Date("2026-11-30T23:59:59+01:00").getTime();
-var now = Date.now();
-var diff = end - now;
-if (diff < 0) { document.getElementById("countdown").textContent = "Submission deadline has passed: 30 November 2026, 23:59 WAT."; return; }
-var h = Math.floor(diff / 3600000);
-var m = Math.floor((diff % 3600000) / 60000);
-document.getElementById("countdown").textContent = "Submission deadline: 30 November 2026, 23:59 WAT. Time left: about " + h + " hours and " + m + " minutes.";
-}
+["wStock", "wExpiry", "wPatient", "wCold", "sort"].forEach(function(id) { document.getElementById(id).addEventListener("input", render); document.getElementById(id).addEventListener("change", render); });
+document.querySelectorAll(".chip").forEach(function(chip) { chip.addEventListener("click", function() {
+filter = chip.getAttribute("data-filter");
+document.querySelectorAll(".chip").forEach(function(c) { c.classList.remove("active"); });
+chip.classList.add("active");
 render();
-tick();
-setInterval(tick, 60000);
+}); });
+render();
 </script>
 </body>
 </html>
