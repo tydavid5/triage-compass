@@ -78,7 +78,7 @@ td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border-defau
 </header>
 <main>
 <div class="card">
-<h2>Fix First ranking</h2>
+<h2>Triage board, Fix First ranking</h2>
 <p class="small">Illustrative demo dataset. 8 facilities. Scores are transparent. Change a weight and the ranking updates at once. Score equals stock out risk times its weight, plus expiry risk times its weight, plus patient pressure times its weight, plus cold chain risk times its weight.</p>
 <div class="grid">
 <div><label for="wStock">Stock out weight: <span id="wStockVal" class="num">35</span></label><input type="range" id="wStock" min="0" max="60" value="35"></div>
@@ -99,7 +99,59 @@ td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border-defau
 </div>
 
 <div class="card">
-<h2>Redistribution planner</h2>
+<h2>The compass</h2>
+<p class="small">Each facility plotted by shortage, stock out risk left to right, against waste, expiry risk bottom to top. Top right means short and expiring at once, act first. Top left means surplus expiring unused, move it out.</p>
+<svg viewBox="0 0 320 320" width="100%" style="max-width:420px;display:block;margin:0 auto;" role="img" aria-label="Compass plot of 8 facilities by stock out risk and expiry risk">
+<rect x="0" y="0" width="320" height="320" fill="#FFFFFF" stroke="#CBD5E1"/>
+<line x1="160" y1="0" x2="160" y2="320" stroke="#CBD5E1"/>
+<line x1="0" y1="160" x2="320" y2="160" stroke="#CBD5E1"/>
+<text x="8" y="308" font-size="11" fill="#475569">Low shortage, low waste</text>
+<text x="168" y="308" font-size="11" fill="#475569">High shortage</text>
+<text x="8" y="16" font-size="11" fill="#475569">High waste</text>
+<circle cx="70" cy="38" r="7" fill="#D97706"/><text x="80" y="42" font-size="11" fill="#0F172A">Mombasa 60</text>
+<circle cx="237" cy="125" r="7" fill="#D97706"/><text x="200" y="145" font-size="11" fill="#0F172A">Kibera 67</text>
+<circle cx="218" cy="90" r="7" fill="#D97706"/><text x="200" y="80" font-size="11" fill="#0F172A">Kisumu 67</text>
+<circle cx="166" cy="179" r="7" fill="#15803D"/><text x="176" y="183" font-size="11" fill="#0F172A">Nakuru 49</text>
+<circle cx="58" cy="61" r="7" fill="#0E7490"/><text x="68" y="65" font-size="11" fill="#0F172A">Thika 44</text>
+<circle cx="48" cy="26" r="7" fill="#0E7490"/><text x="58" y="30" font-size="11" fill="#0F172A">Eldoret 45</text>
+<circle cx="64" cy="77" r="7" fill="#0E7490"/><text x="74" y="81" font-size="11" fill="#0F172A">Kakamega 44</text>
+<circle cx="99" cy="227" r="7" fill="#15803D"/><text x="109" y="231" font-size="11" fill="#0F172A">Nyeri 30</text>
+</svg>
+<p class="small">Amber, LOW / EXPIRING. Blue, SURPLUS / COLD. Green, OPTIMAL. Scores at default weights, stock out 35, expiry 30, patient pressure 20, cold chain 15.</p>
+</div>
+
+<div class="card">
+<h2>Waste vs shortage, per facility</h2>
+<p class="small">Shortage is stock out risk, waste is expiry risk, both 0 to 100. A facility high on both is the priority. A facility high on waste and low on shortage holds stock to move out.</p>
+<table>
+<tr><th>Facility</th><th>Shortage</th><th>Waste</th></tr>
+<tr><td>Mombasa Clinic</td><td><div style="background:#FECACA;height:10px;width:22%"></div>22</td><td><div style="background:#FDE68A;height:10px;width:88%"></div>88</td></tr>
+<tr><td>Kibera Health Centre</td><td><div style="background:#FECACA;height:10px;width:74%"></div>74</td><td><div style="background:#FDE68A;height:10px;width:61%"></div>61</td></tr>
+<tr><td>Kisumu Clinic</td><td><div style="background:#FECACA;height:10px;width:68%"></div>68</td><td><div style="background:#FDE68A;height:10px;width:72%"></div>72</td></tr>
+<tr><td>Nakuru Health Centre</td><td><div style="background:#FECACA;height:10px;width:52%"></div>52</td><td><div style="background:#FDE68A;height:10px;width:44%"></div>44</td></tr>
+<tr><td>Thika Clinic</td><td><div style="background:#FECACA;height:10px;width:18%"></div>18</td><td><div style="background:#FDE68A;height:10px;width:81%"></div>81</td></tr>
+<tr><td>Eldoret Clinic</td><td><div style="background:#FECACA;height:10px;width:15%"></div>15</td><td><div style="background:#FDE68A;height:10px;width:92%"></div>92</td></tr>
+<tr><td>Kakamega Centre</td><td><div style="background:#FECACA;height:10px;width:20%"></div>20</td><td><div style="background:#FDE68A;height:10px;width:76%"></div>76</td></tr>
+<tr><td>Nyeri Clinic</td><td><div style="background:#FECACA;height:10px;width:31%"></div>31</td><td><div style="background:#FDE68A;height:10px;width:29%"></div>29</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Data insights and impact</h2>
+<div class="grid">
+<div class="stat"><b>3</b><span>Facilities LOW / EXPIRING, Kibera, Kisumu, Mombasa</span></div>
+<div class="stat"><b>3</b><span>Surplus holders, Eldoret, Kakamega, Thika</span></div>
+<div class="stat"><b>5,400</b><span>Units in planned transfers</span></div>
+<div class="stat"><b>9</b><span>Stock out days avoided, about</span></div>
+<div class="stat"><b>243 kg</b><span>CO2e avoided, estimate</span></div>
+<div class="stat"><b>0</b><span>Facilities CRITICAL at default weights</span></div>
+</div>
+<p class="small">Insight: the top 3 facilities are all LOW / EXPIRING, not CRITICAL, because no facility scores 70 or above at default weights. The waste sits in the surplus holders, Eldoret expiry risk 92, Thika 81, Kakamega 76, while the shortage sits in Kibera and Kisumu. Moving stock between them, instead of ordering more, is the whole plan.</p>
+<p class="small">Limits: these are illustrative demo figures, not measured clinic data. Real expiry, stock out and disposal figures were not measured. Transport emissions for transfers were not counted. Cold chain failures in transit were not measured. Receiving site storage safety was not checked. Full assessment in docs/impact-assessment.md. Pilot proposal: 10 clinics for 30 days, replacing demo rows with observed rows from the field log.</p>
+</div>
+
+<div class="card">
+<h2>Redistribution plan</h2>
 <p class="small">Move surplus stock to stocked out sites before it expires. In this demo dataset the planner proposes 3 transfers, 5,400 units moved, about 9 stock out days avoided, and about 243 kg CO2e avoided. CO2e factor is 0.045 kg per unit, an estimate.</p>
 <table>
 <tr><th>From</th><th>To</th><th>Item</th><th>Units</th><th>Why</th></tr>
