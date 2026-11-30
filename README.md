@@ -30,6 +30,20 @@ Open `index.html` in a browser, no build step, no server, no key.
 
 Live demo: https://triage-compass.vercel.app. The prototype in this repo is the same app as `index.html`.
 
+## Screenshots
+
+Triage board, with weights, filter chips and sort:
+
+![Triage board](app-board.png)
+
+The compass, shortage against waste:
+
+![The compass](app-compass.png)
+
+Waste against shortage, per facility:
+
+![Waste vs shortage](app-waste.png)
+
 ## The scoring rule
 
 The urgency score is a weighted sum, 0 to 100. Higher means act first.
