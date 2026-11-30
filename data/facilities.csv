@@ -1,0 +1,9 @@
+facility,stock_out_risk,expiry_waste_risk,patient_pressure,cold_chain_risk,days_of_stock_left,top_item,top_item_units_expiring_30d
+Mombasa Clinic,22,88,84,62,3,Examination gloves,2400
+Kibera Health Centre,74,61,79,48,4,Syringes 5 ml,1800
+Kisumu Clinic,68,72,66,55,6,Antibiotic courses,900
+Nakuru Health Centre,52,44,58,38,9,Vaccines,320
+Thika Clinic,18,81,42,30,21,IV fluids 500 ml,1200
+Eldoret Clinic,15,92,38,28,24,Examination gloves,2400
+Kakamega Centre,20,76,45,34,19,Syringes 5 ml,1800
+Nyeri Clinic,31,29,35,22,14,IV fluids 500 ml,400

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triage Compass, Team 286, SDG 12 Health</title>
+<style>
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --border-default: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-disabled: #94A3B8;
+  --brand-primary: #1E3A8A;
+  --brand-hover: #1E40AF;
+  --brand-tint: #EFF6FF;
+  --status-critical-solid: #DC2626;
+  --status-critical-text: #991B1B;
+  --status-critical-bg: #FEF2F2;
+  --status-critical-border: #FECACA;
+  --status-warning-solid: #D97706;
+  --status-warning-text: #92400E;
+  --status-warning-bg: #FFFBEB;
+  --status-warning-border: #FDE68A;
+  --status-healthy-solid: #15803D;
+  --status-healthy-text: #166534;
+  --status-healthy-bg: #F0FDF4;
+  --status-healthy-border: #BBF7D0;
+  --status-info-solid: #0E7490;
+  --status-info-text: #155E75;
+  --status-info-bg: #ECFEFF;
+  --status-info-border: #A5F3FC;
+}
+body { font-family: system-ui, Arial, sans-serif; margin: 0; background: var(--bg-canvas); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+header { background: var(--brand-primary); color: #FFFFFF; padding: 28px 20px; }
+header h1 { margin: 0 0 8px 0; font-size: 32px; }
+header p { margin: 6px 0; max-width: 760px; line-height: 1.5; }
+main { max-width: 1020px; margin: 0 auto; padding: 20px; }
+.card { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 12px; padding: 16px; margin: 14px 0; }
+h2 { margin: 4px 0 10px 0; color: var(--text-primary); }
+label { display: block; margin: 10px 0 4px 0; font-weight: 600; color: var(--text-primary); }
+input, select, textarea { width: 100%; padding: 9px; border: 1px solid var(--border-strong); border-radius: 8px; box-sizing: border-box; background: var(--bg-surface); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+button { background: var(--brand-primary); color: #FFFFFF; border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; margin: 6px 6px 0 0; }
+button:hover { background: var(--brand-hover); }
+button.light { background: var(--bg-surface); color: var(--brand-primary); border: 1px solid var(--brand-primary); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.stat { background: var(--bg-subtle); border: 1px solid var(--border-default); border-radius: 10px; padding: 12px; }
+.stat b { font-size: 26px; display: block; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.stat span { color: var(--text-secondary); }
+.num { font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 13px; font-weight: 700; border: 1px solid; white-space: nowrap; }
+.pill-critical { background: var(--status-critical-bg); border-color: var(--status-critical-border); color: var(--status-critical-text); }
+.pill-warning { background: var(--status-warning-bg); border-color: var(--status-warning-border); color: var(--status-warning-text); }
+.pill-healthy { background: var(--status-healthy-bg); border-color: var(--status-healthy-border); color: var(--status-healthy-text); }
+.pill-info { background: var(--status-info-bg); border-color: var(--status-info-border); color: var(--status-info-text); }
+.fac { border-top: 1px solid var(--border-default); padding: 12px 0; }
+.small { color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
+.bar { height: 8px; background: var(--bg-subtle); border-radius: 6px; overflow: hidden; border: 1px solid var(--border-default); }
+.fill { height: 8px; background: var(--brand-primary); }
+table { width: 100%; border-collapse: collapse; }
+th { background: var(--bg-subtle); color: var(--text-primary); text-align: left; padding: 8px; border-bottom: 1px solid var(--border-default); font-size: 14px; }
+td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border-default); font-size: 14px; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+<h1>Triage Compass</h1>
+<p>Clinics run short of essential supplies while usable stock expires unused, so patient capacity is lost to waste.</p>
+<p>Team 286, 10Alytics Global Hackathon 2026. SDG 12, Responsible Consumption and Production. Health track: increase patient capacity and availability of essential medical supplies while reducing waste, unnecessary procurement and environmental impact.</p>
+<p id="countdown">Submission deadline: 30 November 2026, 23:59 WAT.</p>
+<p>Team: Steven Nyaga, lead and submitter. Taiwo John, builder. Team Member 3, validation, name to be confirmed by Steven. This is a team entry.</p>
+</header>
+<main>
+<div class="card">
+<h2>Fix First ranking</h2>
+<p class="small">Illustrative demo dataset. 8 facilities. Scores are transparent. Change a weight and the ranking updates at once. Score equals stock out risk times its weight, plus expiry risk times its weight, plus patient pressure times its weight, plus cold chain risk times its weight.</p>
+<div class="grid">
+<div><label for="wStock">Stock out weight: <span id="wStockVal" class="num">35</span></label><input type="range" id="wStock" min="0" max="60" value="35"></div>
+<div><label for="wExpiry">Expiry weight: <span id="wExpiryVal" class="num">30</span></label><input type="range" id="wExpiry" min="0" max="60" value="30"></div>
+<div><label for="wPatient">Patient weight: <span id="wPatientVal" class="num">20</span></label><input type="range" id="wPatient" min="0" max="60" value="20"></div>
+<div><label for="wCold">Cold chain weight: <span id="wColdVal" class="num">15</span></label><input type="range" id="wCold" min="0" max="60" value="15"></div>
+</div>
+<p>
+<label for="filter">Filter by priority</label>
+<select id="filter"><option value="all">All facilities</option><option value="critical">CRITICAL only</option><option value="warning">LOW / EXPIRING only</option><option value="info">SURPLUS / COLD only</option><option value="healthy">OPTIMAL only</option></select>
+</p>
+<p>
+<label for="sort">Sort by</label>
+<select id="sort"><option value="score">Highest urgency first</option><option value="expiry">Most expiry risk first</option><option value="stock">Most stock out risk first</option></select>
+</p>
+<div id="summary" class="grid"></div>
+<div id="list"></div>
+</div>
+
+<div class="card">
+<h2>Redistribution planner</h2>
+<p class="small">Move surplus stock to stocked out sites before it expires. In this demo dataset the planner proposes 3 transfers, 5,400 units moved, about 9 stock out days avoided, and about 243 kg CO2e avoided. CO2e factor is 0.045 kg per unit, an estimate.</p>
+<table>
+<tr><th>From</th><th>To</th><th>Item</th><th>Units</th><th>Why</th></tr>
+<tr><td>Eldoret Clinic</td><td>Mombasa Clinic</td><td>Examination gloves</td><td>2,400</td><td><span class="pill pill-info">&#9632; SURPLUS / COLD</span> Surplus expiring in 18 days, Mombasa out in 3 days</td></tr>
+<tr><td>Kakamega Centre</td><td>Kibera Health Centre</td><td>Syringes 5 ml</td><td>1,800</td><td><span class="pill pill-info">&#9632; SURPLUS / COLD</span> Surplus expiring in 22 days, Kibera out in 4 days</td></tr>
+<tr><td>Thika Clinic</td><td>Mombasa Clinic</td><td>IV fluids, 500 ml</td><td>1,200</td><td><span class="pill pill-info">&#9632; SURPLUS / COLD</span> Surplus expiring in 26 days, Mombasa out in 5 days</td></tr>
+</table>
+<p class="small">Rule: same item, surplus site with expiry in 30 days, shortage site with less than 7 days of stock. Smallest number of transfers that covers the most stock out days.</p>
+</div>
+
+<div class="card">
+<h2>SDG 12 alignment</h2>
+<div class="grid">
+<div class="stat"><b>12.4</b><span>Cut chemical and waste release. Use first list stops expired stock going to disposal.</span></div>
+<div class="stat"><b>12.5</b><span>Cut waste through prevention and reuse. Redistribution reuses surplus before expiry.</span></div>
+<div class="stat"><b>12.7</b><span>Responsible procurement. Pause buying list stops unnecessary orders.</span></div>
+</div>
+<p class="small">Expanding production, in health, means expanding care capacity without expanding waste. That is the link to the theme, Expanding Production in the Face of Environmental Responsibility.</p>
+</div>
+
+<div class="card">
+<h2>Field log, for teammates</h2>
+<p class="small">Any teammate can log a supply observation by name in 2 minutes. It is credited by name and downloads as the data appendix. This is one of the co contributor routes for Steven and Team Member 3.</p>
+<label for="logName">Your name</label>
+<input id="logName" placeholder="e.g. Steven Nyaga">
+<label for="logFacility">Facility</label>
+<input id="logFacility" placeholder="e.g. Mombasa Clinic">
+<label for="logNote">Observation</label>
+<textarea id="logNote" rows="3" placeholder="e.g. Gloves short, 3 days left, 400 boxes expiring at Eldoret"></textarea>
+<button id="addLog">Add to log</button>
+<button id="downloadLog" class="light">Download log as CSV</button>
+<div id="logList"></div>
+</div>
+
+<div class="card">
+<h2>How teammates sign in as co contributors</h2>
+<ol>
+<li>Steven adds all three names on the 10Alytics submission form, as Team 286.</li>
+<li>Steven and Team Member 3 accept the GitHub collaborator invite, so commits count under their own names.</li>
+<li>Any teammate adds a field log entry, reviews the README, or checks one facility row. Each counts and is credited by name.</li>
+</ol>
+<p class="small">Need GitHub usernames to send the invites. Steven, please confirm your username and the third teammate name and username.</p>
+<button id="copyInvite">Copy team message</button>
+<p id="copyMsg" class="small"></p>
+</div>
+</main>
+<script>
+var facilities = [
+{name: "Mombasa Clinic", stock: 22, expiry: 88, patient: 84, cold: 62, daysLeft: 3, action: "Restock gloves and IV fluids first. Move 2,400 gloves from Eldoret before they expire."},
+{name: "Kibera Health Centre", stock: 74, expiry: 61, patient: 79, cold: 48, daysLeft: 4, action: "Restock syringes first. Move 1,800 units from Kakamega Centre."},
+{name: "Kisumu Clinic", stock: 68, expiry: 72, patient: 66, cold: 55, daysLeft: 6, action: "Use first: 900 antibiotic courses expire in 12 days. Pause new antibiotic orders for 2 weeks."},
+{name: "Nakuru Health Centre", stock: 52, expiry: 44, patient: 58, cold: 38, daysLeft: 9, action: "Watch. Review cold chain for vaccines this week. No new order yet."},
+{name: "Thika Clinic", stock: 18, expiry: 81, patient: 42, cold: 30, daysLeft: 21, action: "Move surplus IV fluids out. 1,200 units to Mombasa. Do not order more this month."},
+{name: "Eldoret Clinic", stock: 15, expiry: 92, patient: 38, cold: 28, daysLeft: 24, action: "Move surplus gloves out. 2,400 units to Mombasa. Check expiry dates daily."},
+{name: "Kakamega Centre", stock: 20, expiry: 76, patient: 45, cold: 34, daysLeft: 19, action: "Move surplus syringes out. 1,800 units to Kibera. Pause syringe orders."},
+{name: "Nyeri Clinic", stock: 31, expiry: 29, patient: 35, cold: 22, daysLeft: 14, action: "Stable. Keep routine ordering. Recheck in 7 days."}
+];
+var surplusNames = ["Thika Clinic", "Eldoret Clinic", "Kakamega Centre"];
+var logs = [];
+function statusFor(score, f) {
+if (score >= 70) return {key: "critical", label: "CRITICAL", shape: "▲", cls: "pill-critical"};
+if (score >= 50) return {key: "warning", label: "LOW / EXPIRING", shape: "◆", cls: "pill-warning"};
+if (surplusNames.indexOf(f.name) !== -1) return {key: "info", label: "SURPLUS / COLD", shape: "■", cls: "pill-info"};
+return {key: "healthy", label: "OPTIMAL", shape: "●", cls: "pill-healthy"};
+}
+function render() {
+var ws = Number(document.getElementById("wStock").value);
+var we = Number(document.getElementById("wExpiry").value);
+var wp = Number(document.getElementById("wPatient").value);
+var wc = Number(document.getElementById("wCold").value);
+document.getElementById("wStockVal").textContent = ws;
+document.getElementById("wExpiryVal").textContent = we;
+document.getElementById("wPatientVal").textContent = wp;
+document.getElementById("wColdVal").textContent = wc;
+var total = ws + we + wp + wc;
+if (total === 0) { total = 1; }
+var rows = facilities.map(function(f) {
+var score = Math.round((f.stock * ws + f.expiry * we + f.patient * wp + f.cold * wc) / total);
+return { f: f, score: score };
+});
+var filter = document.getElementById("filter").value;
+var sort = document.getElementById("sort").value;
+if (sort === "expiry") { rows.sort(function(a, b) { return b.f.expiry - a.f.expiry; }); }
+else if (sort === "stock") { rows.sort(function(a, b) { return b.f.stock - a.f.stock; }); }
+else { rows.sort(function(a, b) { return b.score - a.score; }); }
+var crit = rows.filter(function(r) { return r.score >= 70; }).length;
+var warn = rows.filter(function(r) { return r.score >= 50 && r.score < 70; }).length;
+document.getElementById("summary").innerHTML =
+'<div class="stat"><b>' + crit + '</b><span>CRITICAL facilities</span></div>' +
+'<div class="stat"><b>' + warn + '</b><span>LOW / EXPIRING facilities</span></div>' +
+'<div class="stat"><b>5,400</b><span>Units in planned transfers</span></div>' +
+'<div class="stat"><b>243 kg</b><span>CO2e avoided, estimate</span></div>';
+var html = "";
+rows.forEach(function(r, i) {
+var st = statusFor(r.score, r.f);
+if (filter !== "all" && filter !== st.key) { return; }
+html += '<div class="fac"><b>' + (i + 1) + '. ' + r.f.name + '</b> <span class="pill ' + st.cls + '">' + st.shape + ' ' + st.label + ' ' + r.score + '</span><p class="small">Days of stock left: <span class="num">' + r.f.daysLeft + '</span>. Stock out risk <span class="num">' + r.f.stock + '</span>, expiry risk <span class="num">' + r.f.expiry + '</span>, patient pressure <span class="num">' + r.f.patient + '</span>, cold chain <span class="num">' + r.f.cold + '</span>.</p><div class="bar"><div class="fill ' + st.fill + '" style="width:' + r.score + '%"></div></div><p><b>Next action:</b> ' + r.f.action + '</p></div>';
+});
+document.getElementById("list").innerHTML = html;
+}
+["wStock", "wExpiry", "wPatient", "wCold", "filter", "sort"].forEach(function(id) { document.getElementById(id).addEventListener("input", render); document.getElementById(id).addEventListener("change", render); });
+document.getElementById("addLog").addEventListener("click", function() {
+var n = document.getElementById("logName").value.trim();
+var fa = document.getElementById("logFacility").value.trim();
+var no = document.getElementById("logNote").value.trim();
+if (!n || !fa || !no) { alert("Please add your name, a facility, and an observation."); return; }
+logs.push({ name: n, facility: fa, note: no });
+var out = "<h3>Logged observations</h3>";
+logs.forEach(function(l) { out += "<p><b>" + l.name + "</b>, " + l.facility + ": " + l.note + "</p>"; });
+document.getElementById("logList").innerHTML = out;
+document.getElementById("logNote").value = "";
+});
+document.getElementById("downloadLog").addEventListener("click", function() {
+var csv = "name,facility,observation\n";
+logs.forEach(function(l) { csv += '"' + l.name.replace(/"/g, "") + '","' + l.facility.replace(/"/g, "") + '","' + l.note.replace(/"/g, "") + '"\n'; });
+if (logs.length === 0) { csv += '"No entries yet","", ""\n'; }
+var blob = new Blob([csv], { type: "text/csv" });
+var a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "triage-compass-field-log.csv";
+a.click();
+});
+document.getElementById("copyInvite").addEventListener("click", function() {
+var msg = "Team 286, Triage Compass is live for review. Steven is lead and submitter. Taiwo built the prototype and repo. Please accept the GitHub collaborator invite so your work counts under your name, and add one field log entry or check one facility row. Deadline is tonight, 30 November, 23:59 WAT.";
+if (navigator.clipboard) { navigator.clipboard.writeText(msg); }
+document.getElementById("copyMsg").textContent = "Message ready to paste: " + msg;
+});
+function tick() {
+var end = new Date("2026-11-30T23:59:59+01:00").getTime();
+var now = Date.now();
+var diff = end - now;
+if (diff < 0) { document.getElementById("countdown").textContent = "Submission deadline has passed: 30 November 2026, 23:59 WAT."; return; }
+var h = Math.floor(diff / 3600000);
+var m = Math.floor((diff % 3600000) / 60000);
+document.getElementById("countdown").textContent = "Submission deadline: 30 November 2026, 23:59 WAT. Time left: about " + h + " hours and " + m + " minutes.";
+}
+render();
+tick();
+setInterval(tick, 60000);
+</script>
+</body>
+</html>
