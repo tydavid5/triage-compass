@@ -25,7 +25,8 @@ Open `index.html` in a browser, no build step, no server, no key.
 3. It recommends one next action per facility: use first, move it, pause buying it, or restock it.
 4. It plans redistribution: surplus stock moves to stocked out sites before it expires.
 5. It estimates impact in plain numbers: units saved from waste, stock out days avoided, procurement avoided, and CO2e avoided.
-6. It includes a field log. Any teammate can log a supply observation by name, and download it as the data appendix.
+6. It lists use first and pause buying: which stock to consume before it expires, earliest first, and which orders to pause.
+7. It plots every facility on a compass, shortage against waste, and shows waste against shortage per facility as paired bars.
 
 Live demo: https://triage-compass.vercel.app. The prototype in this repo is the same app as `index.html`.
 
@@ -69,13 +70,17 @@ Team: Matched Team 286, 10Alytics Global Hackathon 2026.
 
 This is a team entry, not a solo build. Steven and Team Member 3 are co contributors. See `CONTRIBUTING.md` for how they sign in after the build, including the 2 minute tasks for teammates with limited time or devices.
 
+## Tests
+
+`node test/check-scores.js` recomputes all 8 urgency scores from `data/facilities.csv` at the default weights and checks them, with their bands, against the expected values. No dependencies, Node only. It exits 0 when every check passes.
+
 ## How to run it
 
 1. Clone the repo.
 2. Open `index.html` in a browser.
 3. Change the weights, filter by priority, open a facility card to see its breakdown.
 4. Use the planner to see the proposed transfers.
-5. Use the field log to add an observation, then download the CSV.
+5. Check the use first and pause buying lists before ordering more stock.
 
 No install step. It works offline after the first load.
 
