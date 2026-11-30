@@ -2,7 +2,7 @@
 
 Record on your phone, in one take if you can, screen only, no face needed. Keep it under 2 minutes and export at 720p to stay under 10 MB.
 
-0 to 10 seconds. Open the app. Say: Clinics run short of essential supplies while usable stock expires unused, so patient capacity is lost to waste.
+0 to 10 seconds. Open the app. Say: A lot of clinics run short of essential supplies while usable stock expires unused, so patient capacity is lost to waste.
 
 10 to 30 seconds. Show the Fix First ranking. Say: Triage Compass ranks 8 facilities by urgency, with a clear score. Kibera and Kisumu lead, tied at 67, LOW / EXPIRING, with Mombasa third at 60, LOW / EXPIRING.
 

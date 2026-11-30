@@ -2,7 +2,7 @@
 
 ## Problem, in one sentence
 
-Clinics run short of essential supplies while usable stock expires unused, so patient capacity is lost to waste.
+A lot of clinics run short of essential supplies while usable stock expires unused, so patient capacity is lost to waste.
 
 ## What changes if a clinic follows the Fix First list for 30 days
 

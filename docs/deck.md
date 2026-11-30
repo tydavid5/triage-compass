@@ -3,7 +3,7 @@
 Problem first, then how it works. Same problem sentence in the README, the demo, and the form.
 
 1. Title. Triage Compass, Team 286. SDG 12, Health track. Expanding Production in the Face of Environmental Responsibility.
-2. Problem. Clinics run short of essential supplies while usable stock expires unused, so patient capacity is lost to waste.
+2. Problem. A lot of clinics run short of essential supplies while usable stock expires unused, so patient capacity is lost to waste.
 3. Who feels it. A clinic manager, a nurse, and a patient turned away for a stock out that was avoidable.
 4. The case link. SDG 12, Responsible Consumption and Production. Health ask: more capacity and availability, less waste, less unnecessary procurement, less environmental impact.
 5. The idea. Rank where to act first, with clear rules. Fix First, not first come first served.
