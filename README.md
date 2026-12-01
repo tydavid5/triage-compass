@@ -2,7 +2,7 @@
 
 ![Triage Compass logo](logo.webp)
 
-A lot of clinics run short of essential supplies while usable stock expires unused, so patient capacity is lost to waste.
+A lot of clinics run short of essential supplies while usable stock expires without being used, so patient capacity is lost to waste.
 
 Triage Compass is the Team 286 entry for the 10Alytics Global Hackathon 2026. It helps a clinic manager see, in one place, where to act first to keep care going while cutting waste.
 
@@ -64,7 +64,7 @@ In the demo dataset it proposes 3 transfers, 5,400 units moved, about 9 stock ou
 
 `data/facilities.csv` holds the 8 demo facilities, with stock, expiry, demand and capacity for each item. `data/README.md` lists the public sources used for the benchmarks, and what is illustrative rather than measured.
 
-Do not present the demo figures as real clinic data. They are here to prove the ranking and planning logic works end to end.
+The Demo figures are not real clinic data. They are here to prove the ranking and planning logic works end to end.
 
 ## Impact
 
@@ -78,11 +78,11 @@ See `docs/impact-assessment.md` for the full assessment: what changes if a clini
 
 Team: Matched Team 286, 10Alytics Global Hackathon 2026.
 
-* Steven Nyaga, team lead and submitter
+* Steven Nyaga, team lead and submitter, validation 1
 * Taiwo John, builder, prototype, scoring rules and repo
-* Team Member 3, validation, name to be confirmed by Steven
+* Team Member 3, validation (unconfirmed)
 
-This is a team entry, not a solo build. Steven and Team Member 3 are co contributors. See `CONTRIBUTING.md` for how they sign in after the build, including the 2 minute tasks for teammates with limited time or devices.
+This hackathon project is a team entry. Steven and Team Member 3 are co contributors. See `CONTRIBUTING.md` for how they sign in after the build, including the 2 minute tasks with limited time or devices.
 
 ## Tests
 
@@ -96,15 +96,15 @@ This is a team entry, not a solo build. Steven and Team Member 3 are co contribu
 4. Use the planner to see the proposed transfers.
 5. Check the use first and pause buying lists before ordering more stock.
 
-No install step. It works offline after the first load.
+There is no need for an install step. It works offline after the first load.
 
 ## How to contribute
 
 See `CONTRIBUTING.md`. Short version: pick a task from the contribution menu, open an issue or a pull request, add your name to the field log, and ask Steven to add you as a collaborator so your commits count under your own name.
 
-## Submission
+## Submitted
 
-Deadline: 30 November 2026, 23:59 WAT.
+30 November 2026
 
 Deliverables in this repo: working prototype (`index.html`), dashboard (in the app), data insights (`data/` plus `docs/impact-assessment.md`), impact assessment (`docs/impact-assessment.md`), and deck outline (`docs/deck.md`, 12 slides maximum). Demo video: maximum 10 MB, link added to the submission form.
 
