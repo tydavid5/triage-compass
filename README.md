@@ -4,7 +4,7 @@
 
 A lot of clinics run short of essential supplies while usable stock expires without being used, so patient capacity is lost to waste.
 
-Triage Compass is the Team 286 entry for the 10Alytics Global Hackathon 2026. It helps a clinic manager see, in one place, where to act first to keep care going while cutting waste.
+Triage Compass is Team's 286 entry for the 10Alytics Global Hackathon 2026. It helps a clinic manager see, in one place, where to act first to keep care going while cutting waste.
 
 ## The case
 
